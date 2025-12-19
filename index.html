@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جدول المذاكرة</title>
+    <style>
+        :root {
+            --primary-color: #6e48aa;
+            --secondary-color: #9d50bb;
+            --accent-color: #4776e6;
+            --text-color: #f0f0f0;
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --hover-color: #7a54c2;
+        }
+        .elegant-link {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #654fae; /* لون أخضر */
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        .elegant-link:hover {
+            background-color: #45a049; /* لون أخضر داكن عند التحويم */
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2); 
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(110, 72, 170, 0.5);
+            box-shadow: 0 0 10px rgba(157, 80, 187, 0.8),
+                        0 0 20px rgba(71, 118, 230, 0.6);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, var(--secondary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+            gap: 1rem;
+        }
+
+        .tab-btn {
+            padding: 0.8rem 1.5rem;
+            background: var(--card-bg);
+            border: none;
+            border-radius: 30px;
+            color: var(--text-color);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tab-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(157, 80, 187, 0.4), transparent);
+            transition: 0.5s;
+        }
+
+        .tab-btn:hover::before {
+            left: 100%;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(110, 72, 170, 0.3);
+        }
+
+        .table-container {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.5s ease;
+            border: 1px solid rgba(110, 72, 170, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .table-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(110, 72, 170, 0.1) 0%, transparent 70%);
+            animation: rotate 15s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes rotate {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            position: relative;
+            z-index: 1;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(110, 72, 170, 0.3);
+        }
+
+        th {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            font-weight: bold;
+            position: sticky;
+            top: 0;
+        }
+
+        tr:hover {
+            background: rgba(110, 72, 170, 0.1);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .table-switch {
+            display: flex;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+
+        .switch-btn {
+            padding: 0.6rem 1.2rem;
+            background: var(--card-bg);
+            border: 1px solid var(--primary-color);
+            border-radius: 30px;
+            color: var(--text-color);
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .switch-btn:hover {
+            background: var(--primary-color);
+            box-shadow: 0 0 15px rgba(110, 72, 170, 0.5);
+        }
+
+        .hidden {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .visible {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            th, td {
+                padding: 0.8rem 0.5rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    
+    <div class="container">
+        <header>
+            <h1>جدول المذاكرة</h1>
+        </header>
+        <a href="https://instagram.com/tt.viprv" class="elegant-link">IG</a>
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="table1">الجدول الأول</button>
+            <button class="tab-btn" data-tab="table2">الجدول الثاني</button>
+        </div>
+        
+        <div class="table-container visible" id="table1">
+            <table>
+                <thead>
+                    <tr>
+                        <th>التاريخ</th>
+                        <th>المادة</th>
+                        <th>المدة</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>20 - 23 نيسان</td>
+                        <td>أحياء</td>
+                        <td>4 أيام</td>
+                    </tr>
+                    <tr>
+                        <td>24 نيسان - 1 أيار</td>
+                        <td>كيمياء</td>
+                        <td>8 أيام</td>
+                    </tr>
+                    <tr>
+                        <td>2 - 11 أيار</td>
+                        <td>رياضيات</td>
+                        <td>10 أيام</td>
+                    </tr>
+                    <tr>
+                        <td>12 - 19 أيار</td>
+                        <td>فيزياء</td>
+                        <td>8 أيام</td>
+                    </tr>
+                    <tr>
+                        <td>20 - 24 أيار</td>
+                        <td>إنكليزي</td>
+                        <td>5 أيام</td>
+                    </tr>
+                    <tr>
+                        <td>25 - 28 أيار</td>
+                        <td>إسلامية</td>
+                        <td>4 أيام</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="table-container hidden" id="table2">
+            <table>
+                <thead>
+                    <tr>
+                        <th>التاريخ</th>
+                        <th>المادة</th>
+                        <th>المدة</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>29 - 1 حزيران</td>
+                        <td>أحياء</td>
+                        <td>3 أيام</td>
+                    </tr>
+                    <tr>
+                        <td>2 - 4 حزيران</td>
+                        <td>فيزياء</td>
+                        <td>3 أيام</td>
+                    </tr>
+                    <tr>
+                        <td>5 - 7 حزيران</td>
+                        <td>كيمياء</td>
+                        <td>3 أيام</td>
+                    </tr>
+                    <tr>
+                        <td>8 - 10 حزيران</td>
+                        <td>رياضيات</td>
+                        <td>3 أيام</td>
+                    </tr>
+                    <tr>
+                        <td>11 - 12 حزيران</td>
+                        <td>إنكليزي</td>
+                        <td>يومين</td>
+                    </tr>
+                    <tr>
+                        <td>13 - 14 حزيران</td>
+                        <td>إسلامية</td>
+                        <td>يومين</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="table-switch">
+            <button class="switch-btn" id="switchBtn">
+                <span>تبديل إلى الجدول الثاني </span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const particlesContainer = document.getElementById('particles');
+        const particleCount = 30;
+        
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            
+           
+            particle.style.left = `${Math.random() * 100}%`;
+            particle.style.top = `${Math.random() * 100}%`;
+            
+           
+            const size = Math.random() * 5 + 3;
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            
+           
+            particle.style.opacity = Math.random() * 0.5 + 0.1;
+            
+            particlesContainer.appendChild(particle);
+        }
+        
+       
+        document.addEventListener('mousemove', (e) => {
+            const particles = document.querySelectorAll('.particle');
+            const mouseX = e.clientX;
+            const mouseY = e.clientY;
+            
+            particles.forEach(particle => {
+                const particleX = parseFloat(particle.style.left);
+                const particleY = parseFloat(particle.style.top);
+                
+                
+                const dx = (mouseX / window.innerWidth * 100) - particleX;
+                const dy = (mouseY / window.innerHeight * 100) - particleY;
+                
+
+                const moveX = dx * 0.02;
+                const moveY = dy * 0.02;
+                
+                particle.style.left = `${particleX + moveX}%`;
+                particle.style.top = `${particleY + moveY}%`;
+            });
+        });
+        
+       
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        const tables = document.querySelectorAll('.table-container');
+        const switchBtn = document.getElementById('switchBtn');
+        
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                               tabButtons.forEach(btn => btn.classList.remove('active'));
+                
+             
+                button.classList.add('active');
+                
+               
+                tables.forEach(table => {
+                    table.classList.remove('visible');
+                    table.classList.add('hidden');
+                });
+                
+                // إظهار الجدول المحدد
+                const tabId = button.getAttribute('data-tab');
+                const activeTable = document.getElementById(tabId);
+                activeTable.classList.remove('hidden');
+                activeTable.classList.add('visible');
+                
+                               updateSwitchButtonText();
+            });
+        });
+        
+                switchBtn.addEventListener('click', () => {
+            const currentActiveTab = document.querySelector('.tab-btn.active');
+            const currentTabId = currentActiveTab.getAttribute('data-tab');
+            
+            if (currentTabId === 'table1') {
+                document.querySelector('[data-tab="table2"]').click();
+            } else {
+                document.querySelector('[data-tab="table1"]').click();
+            }
+        });
+                function updateSwitchButtonText() {
+            const currentActiveTab = document.querySelector('.tab-btn.active');
+            const currentTabId = currentActiveTab.getAttribute('data-tab');
+            
+            if (currentTabId === 'table1') {
+                switchBtn.innerHTML = '<span>تبديل إلى الجدول الثاني</span>';
+            } else {
+                switchBtn.innerHTML = '<span>تبديل إلى الجدول الأول</span>';
+            }
+        }
+        
+             window.addEventListener('scroll', () => {
+            const scrollPosition = window.scrollY;
+            const header = document.querySelector('header');
+            
+                      header.style.transform = `translateY(${scrollPosition * 0.2}px)`;
+        });
+    </script>
+</body>
+</html>
+
+
